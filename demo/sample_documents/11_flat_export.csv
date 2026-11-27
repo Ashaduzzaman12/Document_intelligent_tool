@@ -1,0 +1,4 @@
+invoice_number;invoice_date;supplier_name;customer_name;currency;description;quantity;unit_price;line_amount;subtotal;tax;total
+INV8020;2025-10-07;Delta Printing Works;Polar Cold Storage Co;INR;Whiteboard Markers;2.0;120.0;240.0;240.0;36.0;276.0
+INV202541335;2024-03-05;Kestrel Consulting Group;Metro Clinics LLC;EUR;Software License (annual);12.0;120.0;1440.0;1440.0;144.0;1584.0
+INV202412741;2024-05-05;Northwind Traders Ltd;Metro Clinics LLC;GBP;Cold Storage Rental;5.0;7.25;36.25;36.25;2.72;38.97

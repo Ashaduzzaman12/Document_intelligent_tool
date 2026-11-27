@@ -56,6 +56,19 @@ cd backend && python -m eval.run_eval --workers 2    # labeled-dataset evaluatio
 python -m eval.bench_ocr && python -m eval.make_report   # regenerate docs/EVALUATION.md + TEST_RESULTS.md
 ```
 
+## Run the demo (one command)
+
+```bash
+python demo/run_demo.py            # builds 17 sample documents, starts the app, processes them, prints results
+python demo/run_demo.py --serve    # same, then keeps the app + UI running at http://localhost:8000
+python demo/run_demo.py --url http://localhost:8000   # run against an already running server
+```
+
+The samples (in `demo/sample_documents/`, each described in its `README.txt`) cover a clean PDF, a wrong total,
+missing fields, multi-invoice and multi-page PDFs, scans (clean / noisy / poor), an image-only PDF, Excel and CSV,
+a duplicate, a PDF-vs-Excel mismatch and corrupt files. The script then shows a manual correction, structured JSON
+and keyword/semantic search.
+
 ## How it works
 
 1. **Upload** (`POST /api/documents`, many files): names sanitised, extension allow-listed, streamed to disk under a random name with a size cap and SHA-256; a job is queued; `202` returned immediately.
