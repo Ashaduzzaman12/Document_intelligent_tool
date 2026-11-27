@@ -1,0 +1,22 @@
+sequenceDiagram
+  autonumber
+  participant U as User / UI
+  participant A as API
+  participant D as DB
+  participant W as Worker
+  U->>A: POST /api/documents (multipart, N files)
+  A->>A: sanitise name, allow-list ext, stream to disk, size cap, SHA-256
+  A->>D: insert document + job (queued)
+  A-->>U: 202 accepted [ids]
+  loop poll every 1.5 s
+    U->>A: GET /documents/{id}/status
+    A-->>U: stage, progress %, pages done
+  end
+  W->>D: claim job atomically (BEGIN IMMEDIATE)
+  W->>W: detect type → text layer / OCR / sheet parse
+  W->>W: extract fields (rules, LLM only if needed + grounded)
+  W->>W: validate each invoice
+  W->>D: one transaction: pages, FTS, invoices, issues, relations
+  W->>D: status = completed | needs_review | failed(+retry)
+  U->>A: PATCH /invoices/{id} (manual correction)
+  A->>D: audit row, re-validate, re-run relations

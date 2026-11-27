@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+backend/data/
+backend/eval/dataset/
+backend/eval/results/junit.xml
+frontend/node_modules
+frontend/dist
+.env
+*.sqlite3*

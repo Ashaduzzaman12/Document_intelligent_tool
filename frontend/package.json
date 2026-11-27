@@ -1,0 +1,18 @@
+{
+  "name": "docintel-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "React UI for the Document Intelligence System",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs --watch --serve",
+    "test": "node build.mjs && node test/smoke.mjs"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

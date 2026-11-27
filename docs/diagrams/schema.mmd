@@ -1,0 +1,102 @@
+erDiagram
+  documents ||--o{ pages : "has"
+  documents ||--o{ invoices : "yields"
+  documents ||--o{ processing_events : "history"
+  documents ||--o{ jobs : "queued as"
+  invoices ||--o{ validation_issues : "has"
+  invoices ||--o{ corrections : "audit"
+  invoices ||--o{ cross_checks : "left / right"
+  pages ||--|| page_fts : "FTS5 rowid"
+
+  documents {
+    text id PK "uuid hex"
+    text filename
+    text stored_name "random on-disk name"
+    text file_type "pdf|jpg|png|tiff|xlsx|xls|csv"
+    text sha256
+    text duplicate_of
+    text status "queued|processing|completed|needs_review|failed"
+    text stage
+    int progress "0..100"
+    int page_count
+    int ocr_pages
+    int invoice_count
+    text error_code
+    int attempts
+    int processing_ms
+  }
+  pages {
+    int id PK
+    text document_id FK
+    int page_no "page or sheet index"
+    text label "sheet name"
+    text method "text|ocr|sheet|none"
+    text text "extracted text"
+    real ocr_confidence
+  }
+  invoices {
+    int id PK
+    text document_id FK
+    int page_start
+    int page_end
+    text invoice_number
+    text invoice_number_norm "indexed"
+    text invoice_date "ISO"
+    text supplier_name
+    text customer_name
+    real subtotal
+    real tax
+    real total
+    text currency
+    json line_items
+    json confidence "field to 0..1"
+    json evidence "field to snippet"
+    text status "valid|needs_review|approved"
+    int corrected
+  }
+  validation_issues {
+    int id PK
+    int invoice_id FK
+    text origin "validation|relation"
+    text code "TOTAL_MISMATCH ..."
+    text severity "error|warning|info"
+    text field
+    text message
+    json details
+  }
+  cross_checks {
+    int id PK
+    text invoice_number_norm
+    int left_invoice_id FK
+    int right_invoice_id FK
+    text kind "pdf-xlsx|pdf-pdf|..."
+    text result "match|mismatch|duplicate"
+    json differences
+  }
+  corrections {
+    int id PK
+    int invoice_id FK
+    text field
+    text old_value
+    text new_value
+    real created_at
+  }
+  processing_events {
+    int id PK
+    text document_id FK
+    text stage
+    text level
+    text message
+    int duration_ms
+  }
+  jobs {
+    int id PK
+    text document_id FK
+    text status "queued|running|done|failed"
+    int attempts
+    real run_at "backoff"
+    text last_error
+  }
+  page_fts {
+    text text "BM25 full-text index"
+  }

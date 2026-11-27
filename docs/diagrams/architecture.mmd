@@ -1,0 +1,50 @@
+flowchart TB
+  subgraph Client
+    UI["React UI<br/>upload · progress · review · search"]
+  end
+  subgraph API["API process (Starlette / uvicorn)"]
+    R["REST routes<br/>auth · rate limit · validation"]
+    S["Services<br/>uploads · corrections · reprocess"]
+    SR["Search<br/>FTS5 BM25 + TF-IDF vectors"]
+  end
+  subgraph DB["Database (SQLite WAL → PostgreSQL)"]
+    T1[("documents · pages · page_fts")]
+    T2[("invoices · validation_issues<br/>cross_checks · corrections")]
+    T3[("jobs · processing_events")]
+  end
+  subgraph W["Worker threads / processes"]
+    Q["Job queue<br/>claim · retry · backoff · recovery"]
+    P["Pipeline"]
+    subgraph PROC["Document processing"]
+      D["Type detection<br/>(magic bytes)"]
+      PDF["PDF: text layer<br/>pdftotext -layout"]
+      OCR["OCR: Tesseract<br/>deskew · upscale · retry"]
+      XL["XLSX / XLS / CSV<br/>grid parser"]
+    end
+    subgraph EX["Extraction"]
+      RU["Label-driven rules<br/>+ tabular mapper"]
+      LLM["Optional LLM fallback<br/>+ grounding check"]
+    end
+    VA["Validation<br/>arithmetic · completeness · dates"]
+    RE["Relations<br/>duplicates · PDF↔PDF · PDF↔Excel"]
+  end
+  UI -- HTTP/JSON --> R --> S
+  R --> SR
+  S --> T1
+  S -- enqueue --> T3
+  Q -- atomic claim --> T3
+  Q --> P --> D
+  D --> PDF
+  D --> OCR
+  D --> XL
+  PDF -. "scanned pages" .-> OCR
+  PDF --> RU
+  OCR --> RU
+  XL --> RU
+  RU -. "missing / low confidence" .-> LLM
+  RU --> VA
+  LLM --> VA
+  VA --> RE --> T2
+  P --> T1
+  SR --> T1
+  SR --> T2

@@ -1,0 +1,13 @@
+services:
+  docintel:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      WORKERS: "2"
+      OCR_THREADS: "4"
+      API_KEY: "${API_KEY:-}"
+      ANTHROPIC_API_KEY: "${ANTHROPIC_API_KEY:-}"
+      CORS_ORIGINS: "http://localhost:8000"
+    volumes: ["docintel-data:/data"]
+volumes:
+  docintel-data:

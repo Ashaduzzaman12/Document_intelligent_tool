@@ -1,0 +1,17 @@
+# Runtime
+starlette>=0.40
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9
+requests>=2.31
+pypdfium2>=4.30
+pypdf>=4.0
+pytesseract>=0.3.10
+Pillow>=10.0
+opencv-python-headless>=4.8
+numpy>=1.26
+scikit-learn>=1.4
+openpyxl>=3.1
+xlrd>=2.0.1
+# Test / evaluation only
+pytest>=8.0
+reportlab>=4.0

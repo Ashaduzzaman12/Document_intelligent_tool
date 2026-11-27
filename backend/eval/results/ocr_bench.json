@@ -1,0 +1,18 @@
+{
+ "pages": 30,
+ "cpus": 2,
+ "runs": [
+  {
+   "ocr_threads": 1,
+   "seconds": 34.1,
+   "sec_per_page": 1.14,
+   "projected_minutes_for_1000_pages": 19.0
+  },
+  {
+   "ocr_threads": 2,
+   "seconds": 18.8,
+   "sec_per_page": 0.63,
+   "projected_minutes_for_1000_pages": 10.4
+  }
+ ]
+}
